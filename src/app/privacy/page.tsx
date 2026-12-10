@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { PortalFooter } from "@/components/PortalFooter";
 import { PortalHeader } from "@/components/PortalHeader";
 import { getVolunteerContext } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Volunteer Privacy Notice",
+  description: "How Better Pangasinan Volunteers handles member information.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default async function PrivacyPage() {
   const ctx = await getVolunteerContext();

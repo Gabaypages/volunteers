@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { PortalFooter } from "@/components/PortalFooter";
 import { PortalHeader } from "@/components/PortalHeader";
 import { getVolunteerContext } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Code of Conduct",
+  description: "Community standards for Better Pangasinan Volunteers.",
+  alternates: { canonical: "/code-of-conduct" },
+};
 
 const SECTIONS = [
   {

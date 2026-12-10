@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { PortalFooter } from "@/components/PortalFooter";
 import { PortalHeader } from "@/components/PortalHeader";
 import { getVolunteerContext } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Terms of Participation",
+  description: "Participation terms for Better Pangasinan Volunteers.",
+  alternates: { canonical: "/terms" },
+};
 
 export default async function TermsPage() {
   const ctx = await getVolunteerContext();

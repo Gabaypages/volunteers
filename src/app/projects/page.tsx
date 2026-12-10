@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import { PortalFooter } from "@/components/PortalFooter";
 import { PortalHeader } from "@/components/PortalHeader";
 import { ProjectsDirectoryClient } from "@/components/ProjectsDirectoryClient";
 import { getVolunteerContext } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Pangasinan Projects",
+  description:
+    "Open-source civic tools, webmail, and transparency portals built by Pangasinan chapter volunteers.",
+  alternates: { canonical: "/projects" },
+};
 
 export default async function ProjectsPage() {
   const ctx = await getVolunteerContext();

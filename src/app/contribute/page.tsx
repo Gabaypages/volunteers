@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { PortalFooter } from "@/components/PortalFooter";
@@ -6,6 +7,13 @@ import { getVolunteerContext } from "@/lib/auth";
 import { PANGASINAN_ROLES } from "@/lib/pangasinan-data";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Contribute",
+  description:
+    "Learn how to contribute code, Pangasinan/Ilocano translations, LGU research, and design to Better Pangasinan.",
+  alternates: { canonical: "/contribute" },
+};
 
 const PR_GUIDELINES = [
   {

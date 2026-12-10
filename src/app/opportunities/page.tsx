@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import { OpportunitiesBoardClient } from "@/components/OpportunitiesBoardClient";
 import { PortalFooter } from "@/components/PortalFooter";
 import { PortalHeader } from "@/components/PortalHeader";
 import { getVolunteerContext } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Open Calls & Opportunities",
+  description:
+    "Browse active volunteer roles, LGU portal needs, good first tasks, and meetup venue calls across Pangasinan.",
+  alternates: { canonical: "/opportunities" },
+};
 
 export default async function OpportunitiesPage() {
   const ctx = await getVolunteerContext();

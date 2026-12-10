@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import { PortalFooter } from "@/components/PortalFooter";
 import { PortalHeader } from "@/components/PortalHeader";
 import { RegisterWizardClient } from "@/components/RegisterWizardClient";
 import { getVolunteerContext } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Apply for Membership",
+  robots: { index: false, follow: false },
+};
 
 export default async function RegisterPage() {
   const ctx = await getVolunteerContext();
