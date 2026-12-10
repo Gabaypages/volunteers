@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { useAuth, UserButton } from "@clerk/nextjs";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,6 +16,7 @@ const NAV_ITEMS = [
 
 export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isSignedIn, isLoaded } = useAuth();
 
   return (
     <header
@@ -118,41 +119,45 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
           className="bp-hide-mobile"
           style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}
         >
-          <SignedOut>
-            <Link
-              href="/login"
-              className="bp-btn bp-btn-outline"
-              style={{ minHeight: "2.25rem", padding: "0 0.95rem", fontSize: "0.84rem" }}
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/register"
-              className="bp-btn bp-btn-primary"
-              style={{ minHeight: "2.25rem", padding: "0 1rem", fontSize: "0.84rem" }}
-            >
-              Join chapter
-            </Link>
-          </SignedOut>
-          <SignedIn>
-            <Link
-              href="/register"
-              className="bp-btn bp-btn-outline"
-              style={{ minHeight: "2.25rem", padding: "0 0.9rem", fontSize: "0.84rem" }}
-            >
-              My Profile
-            </Link>
-            {isAdmin && (
+          {isLoaded && !isSignedIn && (
+            <>
               <Link
-                href="/admin"
-                className="bp-btn bp-btn-navy"
+                href="/login"
+                className="bp-btn bp-btn-outline"
+                style={{ minHeight: "2.25rem", padding: "0 0.95rem", fontSize: "0.84rem" }}
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/register"
+                className="bp-btn bp-btn-primary"
+                style={{ minHeight: "2.25rem", padding: "0 1rem", fontSize: "0.84rem" }}
+              >
+                Join chapter
+              </Link>
+            </>
+          )}
+          {isLoaded && isSignedIn && (
+            <>
+              <Link
+                href="/register"
+                className="bp-btn bp-btn-outline"
                 style={{ minHeight: "2.25rem", padding: "0 0.9rem", fontSize: "0.84rem" }}
               >
-                Admin
+                My Profile
               </Link>
-            )}
-            <UserButton />
-          </SignedIn>
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="bp-btn bp-btn-navy"
+                  style={{ minHeight: "2.25rem", padding: "0 0.9rem", fontSize: "0.84rem" }}
+                >
+                  Admin
+                </Link>
+              )}
+              <UserButton />
+            </>
+          )}
         </div>
 
         {/* Mobile Hamburger */}
@@ -201,45 +206,49 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
             <ArrowUpRight size={14} />
           </a>
           <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.35rem", flexWrap: "wrap" }}>
-            <SignedOut>
-              <Link
-                href="/login"
-                onClick={() => setMenuOpen(false)}
-                className="bp-btn bp-btn-outline"
-                style={{ flex: 1 }}
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/register"
-                onClick={() => setMenuOpen(false)}
-                className="bp-btn bp-btn-primary"
-                style={{ flex: 1 }}
-              >
-                Join chapter
-              </Link>
-            </SignedOut>
-            <SignedIn>
-              <Link
-                href="/register"
-                onClick={() => setMenuOpen(false)}
-                className="bp-btn bp-btn-outline"
-                style={{ flex: 1 }}
-              >
-                My Profile
-              </Link>
-              {isAdmin && (
+            {isLoaded && !isSignedIn && (
+              <>
                 <Link
-                  href="/admin"
+                  href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="bp-btn bp-btn-navy"
+                  className="bp-btn bp-btn-outline"
                   style={{ flex: 1 }}
                 >
-                  Admin
+                  Sign in
                 </Link>
-              )}
-              <UserButton />
-            </SignedIn>
+                <Link
+                  href="/register"
+                  onClick={() => setMenuOpen(false)}
+                  className="bp-btn bp-btn-primary"
+                  style={{ flex: 1 }}
+                >
+                  Join chapter
+                </Link>
+              </>
+            )}
+            {isLoaded && isSignedIn && (
+              <>
+                <Link
+                  href="/register"
+                  onClick={() => setMenuOpen(false)}
+                  className="bp-btn bp-btn-outline"
+                  style={{ flex: 1 }}
+                >
+                  My Profile
+                </Link>
+                {isAdmin && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMenuOpen(false)}
+                    className="bp-btn bp-btn-navy"
+                    style={{ flex: 1 }}
+                  >
+                    Admin
+                  </Link>
+                )}
+                <UserButton />
+              </>
+            )}
           </div>
         </div>
       )}
