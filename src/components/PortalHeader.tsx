@@ -75,7 +75,7 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
 
         {/* Desktop Nav */}
         <nav
-          className="bp-hide-mobile"
+          className="bp-nav-desktop"
           style={{
             display: "flex",
             alignItems: "center",
@@ -114,9 +114,9 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
           </a>
         </nav>
 
-        {/* Right Auth Actions */}
+        {/* Right Auth Actions (Desktop) */}
         <div
-          className="bp-hide-mobile"
+          className="bp-nav-desktop"
           style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}
         >
           {isLoaded && !isSignedIn && (
@@ -160,22 +160,28 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
           )}
         </div>
 
-        {/* Mobile Hamburger */}
-        <button
-          type="button"
-          className="bp-btn bp-btn-ghost bp-show-mobile"
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          style={{ padding: "0.4rem", minHeight: "2.35rem" }}
+        {/* Mobile & Tablet Right Actions: Avatar + Hamburger */}
+        <div
+          className="bp-nav-mobile"
+          style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0 }}
         >
-          {menuOpen ? <X size={22} color="#01407f" /> : <Menu size={22} color="#01407f" />}
-        </button>
+          {isLoaded && isSignedIn && <UserButton />}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            className="bp-btn bp-btn-ghost"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            style={{ padding: "0.4rem", minHeight: "2.35rem" }}
+          >
+            {menuOpen ? <X size={22} color="#01407f" /> : <Menu size={22} color="#01407f" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu Panel */}
+      {/* Mobile & Tablet Menu Panel */}
       {menuOpen && (
         <div
-          className="bp-show-mobile"
+          className="bp-nav-mobile"
           style={{
             backgroundColor: "var(--paper)",
             borderTop: "1px solid var(--line)",
@@ -205,14 +211,22 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
             <span>Main Portal</span>
             <ArrowUpRight size={14} />
           </a>
-          <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.35rem", flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: isLoaded && isSignedIn && isAdmin ? "1fr 1fr" : !isSignedIn ? "1fr 1fr" : "1fr",
+              gap: "0.5rem",
+              marginTop: "0.5rem",
+              paddingTop: "0.75rem",
+              borderTop: "1px solid var(--line)",
+            }}
+          >
             {isLoaded && !isSignedIn && (
               <>
                 <Link
                   href="/login"
                   onClick={() => setMenuOpen(false)}
                   className="bp-btn bp-btn-outline"
-                  style={{ flex: 1 }}
                 >
                   Sign in
                 </Link>
@@ -220,7 +234,6 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
                   href="/register"
                   onClick={() => setMenuOpen(false)}
                   className="bp-btn bp-btn-primary"
-                  style={{ flex: 1 }}
                 >
                   Join chapter
                 </Link>
@@ -232,7 +245,6 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
                   href="/register"
                   onClick={() => setMenuOpen(false)}
                   className="bp-btn bp-btn-outline"
-                  style={{ flex: 1 }}
                 >
                   My Profile
                 </Link>
@@ -241,12 +253,10 @@ export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {
                     href="/admin"
                     onClick={() => setMenuOpen(false)}
                     className="bp-btn bp-btn-navy"
-                    style={{ flex: 1 }}
                   >
                     Admin
                   </Link>
                 )}
-                <UserButton />
               </>
             )}
           </div>

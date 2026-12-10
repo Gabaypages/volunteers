@@ -214,6 +214,18 @@ h4 {
   color: var(--blue-bright);
 }
 
+@media (max-width: 960px) {
+  .bp-nav-desktop {
+    display: none !important;
+  }
+}
+
+@media (min-width: 961px) {
+  .bp-nav-mobile {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   input,
   textarea,
