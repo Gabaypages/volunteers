@@ -13,6 +13,7 @@ export function PortalFooter() {
     >
       <div className="bp-container">
         <div
+          className="bp-footer-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
@@ -21,7 +22,7 @@ export function PortalFooter() {
             borderBottom: "1px solid var(--line)",
           }}
         >
-          <div>
+          <div className="bp-footer-brand">
             <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.65rem" }}>
               <Image src="/logo.png" alt="Better Pangasinan" width={34} height={34} />
               <strong style={{ fontFamily: "var(--font-display)", color: "var(--blue-deep)", fontSize: "1rem" }}>
@@ -100,6 +101,7 @@ export function PortalFooter() {
         </div>
 
         <div
+          className="bp-footer-bottom"
           style={{
             display: "flex",
             flexWrap: "wrap",

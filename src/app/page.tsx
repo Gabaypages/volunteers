@@ -124,7 +124,7 @@ export default async function HomePage() {
                 localizers, educators, and civic advocates making provincial and LGU records open,
                 readable, and accountable.
               </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+              <div className="bp-hero-cta" style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
                 <Link href="/register" className="bp-btn bp-btn-primary">
                   <span>Apply for membership</span>
                   <ArrowRight size={16} />
@@ -515,7 +515,7 @@ export default async function HomePage() {
               <p style={{ color: "#dce8f7", maxWidth: "36rem", margin: "0 auto 1.5rem", lineHeight: 1.6 }}>
                 Bring a skill and a few hours a week, and help make public information clearer across our province.
               </p>
-              <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0.75rem" }}>
+              <div className="bp-closing-cta" style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0.75rem" }}>
                 <Link href="/register" className="bp-btn bp-btn-primary">
                   <span>Apply for membership</span>
                   <ArrowRight size={16} />
