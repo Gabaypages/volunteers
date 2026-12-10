@@ -38,7 +38,7 @@ export default function LoginPage() {
         }}
       >
         <div style={{ display: "grid", gap: "1rem", justifyItems: "center" }}>
-          <SignIn fallbackRedirectUrl="/register" />
+          <SignIn fallbackRedirectUrl="/register" signUpUrl="/sign-up" />
           <p style={{ fontSize: "0.85rem", color: "var(--ink-soft)", textAlign: "center" }}>
             New to the Pangasinan chapter?{" "}
             <Link href="/register" style={{ color: "var(--blue-bright)", fontWeight: 700, textDecoration: "none" }}>
