@@ -5,7 +5,7 @@ const isPublicRoute = createRouteMatcher([
   "/volunteers(.*)",
   "/opportunities(.*)",
   "/projects(.*)",
-  "/contribute(.*)",
+  "/open-roles(.*)",
   "/code-of-conduct(.*)",
   "/privacy(.*)",
   "/terms(.*)",

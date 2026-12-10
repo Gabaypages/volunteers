@@ -7,11 +7,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const NAV_ITEMS = [
-  { label: "Open roles", href: "/#open-roles" },
+  { label: "Open roles", href: "/open-roles" },
   { label: "Opportunities", href: "/opportunities" },
   { label: "Volunteers", href: "/volunteers" },
   { label: "Projects", href: "/projects" },
-  { label: "Contribute", href: "/contribute" },
 ];
 
 export function PortalHeader({ isAdmin = false }: { isAdmin?: boolean }) {

@@ -38,8 +38,7 @@ export function PortalFooter() {
             <div className="bp-eyebrow" style={{ marginBottom: "0.75rem" }}>Get involved</div>
             <div style={{ display: "grid", gap: "0.45rem", fontSize: "0.88rem" }}>
               <Link href="/register" style={{ color: "var(--ink)", textDecoration: "none" }}>Apply for membership</Link>
-              <Link href="/#open-roles" style={{ color: "var(--ink)", textDecoration: "none" }}>Open roles</Link>
-              <Link href="/contribute" style={{ color: "var(--ink)", textDecoration: "none" }}>Contributing guide</Link>
+              <Link href="/open-roles" style={{ color: "var(--ink)", textDecoration: "none" }}>Open roles</Link>
               <Link href="/code-of-conduct" style={{ color: "var(--ink)", textDecoration: "none" }}>Code of conduct</Link>
               <a
                 href="https://discord.gg/g2gkaVBzb"

@@ -37,21 +37,28 @@ export function RegisterWizardClient({
   initialEmail,
   initialName,
   initialVolunteer,
+  initialRole,
 }: {
   initialEmail: string;
   initialName: string | null;
   initialVolunteer: VolunteerProfile | null;
+  initialRole?: string | null;
 }) {
   const { isSignedIn } = useAuth();
   const [step, setStep] = useState(isSignedIn ? 2 : 1);
   const [volunteer, setVolunteer] = useState<VolunteerProfile | null>(initialVolunteer);
+
+  const matchedInitialRole =
+    initialRole && PANGASINAN_ROLES.some((r) => r.title === initialRole)
+      ? initialRole
+      : null;
 
   const [fullName, setFullName] = useState(initialVolunteer?.fullName || initialName || "");
   const [municipality, setMunicipality] = useState(
     initialVolunteer?.municipality || PANGASINAN_LGUS[0]
   );
   const [primaryRole, setPrimaryRole] = useState(
-    initialVolunteer?.primaryRole || PANGASINAN_ROLES[0].title
+    initialVolunteer?.primaryRole || matchedInitialRole || PANGASINAN_ROLES[0].title
   );
   const [secondaryRole, setSecondaryRole] = useState(initialVolunteer?.secondaryRole || "");
   const [experienceLevel, setExperienceLevel] = useState<"beginner" | "intermediate" | "experienced">(

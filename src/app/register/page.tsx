@@ -11,8 +11,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function RegisterPage() {
-  const ctx = await getVolunteerContext();
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ role?: string }>;
+}) {
+  const [{ role }, ctx] = await Promise.all([searchParams, getVolunteerContext()]);
   const isAdmin = ctx.status === "authenticated" && ctx.isAdmin;
 
   return (
@@ -23,6 +27,7 @@ export default async function RegisterPage() {
           initialEmail={ctx.status === "authenticated" ? ctx.email : ""}
           initialName={ctx.status === "authenticated" ? ctx.name : null}
           initialVolunteer={ctx.status === "authenticated" ? ctx.volunteer : null}
+          initialRole={role ?? null}
         />
       </main>
       <PortalFooter />
