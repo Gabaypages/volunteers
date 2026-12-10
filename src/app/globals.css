@@ -214,6 +214,20 @@ h4 {
   color: var(--blue-bright);
 }
 
+.bp-auth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .bp-auth-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
 @media (max-width: 960px) {
   .bp-nav-desktop {
     display: none !important;
