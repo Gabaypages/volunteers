@@ -22,7 +22,7 @@ const CONTRAST_PAIRS = [
     after: "Verified primary sources with transparent dates and correction logs",
   },
   {
-    before: "Civic tech built only in Metro Manila",
+    before: "Municipalities & cities left without local digital maintainers",
     after: "Tools built and maintained locally by Pangasinenses, for Pangasinan",
   },
 ];
